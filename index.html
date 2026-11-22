@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristian Romero | Analista SOC L1 & Detección Defensiva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            slate: {
+              850: '#0f172a',
+              900: '#0b1120',
+              950: '#060a12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070b12;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+    .technical-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .badge-dot {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+    .card-hover {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="technical-grid min-h-screen text-slate-300 antialiased selection:bg-brand-500 selection:text-black">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#070b12]/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded bg-brand-500/10 border border-brand-500/30 flex items-center justify-center font-mono font-bold text-brand-400 text-sm group-hover:bg-brand-500/20 transition-colors">
+          CR
+        </div>
+        <div>
+          <span class="font-semibold text-slate-100 text-sm tracking-tight block">Cristian Romero</span>
+          <span class="font-mono text-[11px] text-slate-400 block -mt-0.5">SOC Analyst L1</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
+        <a href="#lab" class="hover:text-brand-400 transition-colors">Laboratorio SIEM</a>
+        <a href="#herramienta" class="hover:text-brand-400 transition-colors">Phishing Analyzer</a>
+        <a href="#incidentes" class="hover:text-brand-400 transition-colors">Incidentes Reales</a>
+        <a href="#habilidades" class="hover:text-brand-400 transition-colors">Stack Técnico</a>
+        <a href="#certificaciones" class="hover:text-brand-400 transition-colors">Certificaciones</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-[11px] font-mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-400 badge-dot"></span>
+          <span>Disponible para contratación</span>
+        </div>
+        <a href="https://github.com/MZRA9" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800/60 transition-colors" title="GitHub MZRA9">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 pb-14">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8">
+        
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-xs font-mono text-slate-300 mb-6">
+          <span class="text-brand-400">IPN</span>
+          <span class="text-slate-600">/</span>
+          <span>Técnico en Informática</span>
+          <span class="text-slate-600">/</span>
+          <span>Blue Team Junior</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+          Analista SOC L1 enfocado en <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-200">detección de amenazas</span> y análisis de incidentes.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+          Opero un laboratorio de telemetría defensiva con <strong>Wazuh SIEM/XDR</strong> en Docker, hago triage en vivo de accesos sospechosos (<span class="font-mono text-sm text-brand-400">Event ID 4625</span>) y desarrollo herramientas en Python para automatizar el análisis forense de correos maliciosos.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#lab" class="px-5 py-2.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 font-semibold text-sm transition-all shadow-sm shadow-brand-500/20 flex items-center gap-2">
+            <span>Explorar Laboratorio</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="CV_Cristian_Romero_SOC_L1.pdf" target="_blank" class="px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 font-medium text-sm transition-all flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Descargar CV (PDF)</span>
+          </a>
+          <a href="#contacto" class="px-4 py-2.5 rounded-lg text-slate-400 hover:text-white font-medium text-sm transition-colors">
+            Contacto directo &rarr;
+          </a>
+        </div>
+
+        <!-- Meta pill tags -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap gap-y-2 gap-x-6 text-xs text-slate-400 font-mono">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500">📍</span> Xochimilco, CDMX
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500">🎓</span> CECyT 5 "Benito Juárez"
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-brand-400">🛡️</span> Fortinet FCF & BTL1 Candidate
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Card -->
+      <div class="lg:col-span-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800 text-xs font-mono">
+            <span class="text-slate-400">TELEMETRÍA EN VIVO</span>
+            <span class="text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 badge-dot"></span> ACTIVO
+            </span>
+          </div>
+
+          <div class="mt-4 space-y-3 font-mono text-xs">
+            <div class="flex justify-between items-center p-2 rounded bg-slate-950/70 border border-slate-800/60">
+              <span class="text-slate-400">SIEM Stack</span>
+              <span class="text-slate-200 font-semibold">Wazuh 4.14</span>
+            </div>
+            <div class="flex justify-between items-center p-2 rounded bg-slate-950/70 border border-slate-800/60">
+              <span class="text-slate-400">Agente Endpoint</span>
+              <span class="text-brand-400">Win11-Endpoint (001)</span>
+            </div>
+            <div class="flex justify-between items-center p-2 rounded bg-slate-950/70 border border-slate-800/60">
+              <span class="text-slate-400">Canal Windows</span>
+              <span class="text-amber-400">Security.evtx</span>
+            </div>
+            <div class="flex justify-between items-center p-2 rounded bg-slate-950/70 border border-slate-800/60">
+              <span class="text-slate-400">Triage Fuerza Bruta</span>
+              <span class="text-red-400 font-semibold">ID 4625 / Rule 60122</span>
+            </div>
+            <div class="flex justify-between items-center p-2 rounded bg-slate-950/70 border border-slate-800/60">
+              <span class="text-slate-400">Auditoría CIS</span>
+              <span class="text-slate-200">395 verificaciones</span>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400 font-mono flex items-center justify-between">
+            <span>Orquestación:</span>
+            <span class="text-slate-300">Docker + WSL2 + PowerShell</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 1: LABORATORIO DEFENSIVO (WAZUH) -->
+  <section id="lab" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">01 // Infraestructura Práctica</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Laboratorio SOC: Wazuh SIEM & XDR</h2>
+      </div>
+      <a href="https://github.com/MZRA9/SOC-PORTAFOLIO/tree/main/SOC-BlueTeam-Cases/LAB-0001-Wazuh-SIEM-XDR" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-400 hover:text-brand-300">
+        <span>Ver documentación en GitHub</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      
+      <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 card-hover">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>EVENTOS DE AUTENTICACIÓN</span>
+          <span class="text-red-400 font-bold">ALERTA NIVEL 5</span>
+        </div>
+        <div class="mt-3 text-3xl font-bold text-white font-mono">ID 4625</div>
+        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+          Detección de intentos de acceso fallidos en <code class="text-brand-400 font-mono text-[11px]">Security.evtx</code> correlacionados bajo la <strong>Regla 60122</strong> de Wazuh para distinguir error de contraseña de patrones de fuerza bruta.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 card-hover">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>HARDENING Y CUMPLIMIENTO</span>
+          <span class="text-amber-400 font-bold">MÓDULO SCA</span>
+        </div>
+        <div class="mt-3 text-3xl font-bold text-white font-mono">395 <span class="text-sm font-normal text-slate-400">checks</span></div>
+        <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-brand-500 h-full rounded-full" style="width: 34%"></div>
+        </div>
+        <p class="text-xs text-slate-300 mt-2">
+          <strong>132 aprobados / 255 por mitigar</strong> según CIS Microsoft Windows 11 Enterprise Benchmark (políticas de contraseñas, historial y cuentas locales).
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800 card-hover">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>STACK DESPLEGADO</span>
+          <span class="text-brand-400 font-bold">DOCKER COMPOSE</span>
+        </div>
+        <div class="mt-3 text-3xl font-bold text-white font-mono">v4.14</div>
+        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+          Wazuh Manager + Indexer (OpenSearch) + Dashboard en WSL2, consumiendo telemetría nativa del endpoint físico mediante el servicio <code class="text-brand-400 font-mono text-[11px]">WazuhSvc</code>.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Problemas que resolví (Honest engineering breakdown) -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+      <h3 class="text-sm font-semibold text-white flex items-center gap-2 mb-4 font-mono">
+        <span class="text-brand-400">#</span> Problemas técnicos reales que resolví durante el despliegue
+      </h3>
+      <div class="grid md:grid-cols-3 gap-5 text-xs text-slate-300">
+        <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <p class="font-semibold text-slate-200 mb-1">1. Crash del Indexer al inicio</p>
+          <p class="text-slate-400 leading-relaxed">
+            OpenSearch se caía por límites de memoria virtual de Linux. Ajusté el parámetro del kernel <code class="text-brand-400 font-mono">vm.max_map_count=262144</code> en WSL2 antes de iniciar el compose.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <p class="font-semibold text-slate-200 mb-1">2. Agente en estado "Disconnected"</p>
+          <p class="text-slate-400 leading-relaxed">
+            El archivo <code class="text-brand-400 font-mono">ossec.conf</code> tenía una IP externa errónea por default. Automaticé un script en PowerShell para configurarlo al host local sin fricción.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
+          <p class="font-semibold text-slate-200 mb-1">3. Consumo de RAM en la máquina</p>
+          <p class="text-slate-400 leading-relaxed">
+            El proceso <code class="text-brand-400 font-mono">vmmem</code> retenía memoria al detener Docker. Creé <code class="text-brand-400 font-mono">lab-down.ps1</code> que ejecuta <code class="text-slate-300 font-mono">wsl --shutdown</code> para liberar la RAM al terminar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: HERRAMIENTA DESARROLLADA (PHISHING ANALYZER) -->
+  <section id="herramienta" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">02 // Desarrollo para Operaciones</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Phishing & EML Analyzer</h2>
+      </div>
+      <a href="https://github.com/MZRA9/Phishing-Analyzer" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-mono text-brand-400 hover:text-brand-300">
+        <span>github.com/MZRA9/Phishing-Analyzer</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7">
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Aplicación de escritorio en <strong>Python (Tkinter)</strong> construida para acelerar el triage de correos maliciosos sin depender de copiar y pegar cabeceras a mano en páginas externas.
+        </p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="text-brand-400 font-mono text-xs font-bold mb-1">01. Parsing de Cabeceras</div>
+            <p class="text-xs text-slate-300">
+              Extracción automatizada de remitente, destinatario, fecha, Message-ID y validación de alineación <strong class="text-white">SPF, DKIM y DMARC</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="text-brand-400 font-mono text-xs font-bold mb-1">02. Threat Intel OSINT</div>
+            <p class="text-xs text-slate-300">
+              Consultas directas a las APIs de <strong class="text-white">VirusTotal</strong> y <strong class="text-white">AbuseIPDB</strong> para conocer la reputación de IPs y dominios de origen.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="text-brand-400 font-mono text-xs font-bold mb-1">03. Análisis de Saltos SMTP</div>
+            <p class="text-xs text-slate-300">
+              Reconstrucción de la cadena de retransmisión (<code class="text-brand-400 font-mono text-[11px]">Received: from</code>) para identificar el primer servidor emisor y posibles desvíos.
+            </p>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-900/60 border border-slate-800">
+            <div class="text-brand-400 font-mono text-xs font-bold mb-1">04. Exportación e Informes</div>
+            <p class="text-xs text-slate-300">
+              Extracción de IoCs a formatos <strong class="text-white">JSON / CSV</strong> y compilación automática de reporte técnico de incidente en <strong class="text-white">PDF</strong> con ReportLab.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3 font-mono text-xs">
+          <span class="text-slate-400">Stack:</span>
+          <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">Python 3.x</span>
+          <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">Tkinter</span>
+          <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">ReportLab</span>
+          <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">Requests / APIs</span>
+        </div>
+      </div>
+
+      <!-- Preview Terminal / CLI snippet -->
+      <div class="lg:col-span-5">
+        <div class="bg-[#0b101b] border border-slate-800 rounded-xl overflow-hidden shadow-xl font-mono text-xs">
+          <div class="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-slate-400 text-[11px]">triage_output.log</span>
+          </div>
+          <div class="p-4 space-y-2 text-slate-300 leading-relaxed overflow-x-auto">
+            <p class="text-slate-500"># Analizando archivo sospechoso sample.eml</p>
+            <p><span class="text-brand-400">[INFO]</span> From: "Notificaciones SAT" &lt;alerta@sat-gob-mx.xyz&gt;</p>
+            <p><span class="text-brand-400">[INFO]</span> Subject: Urgente: Actualización de Buzón Tributario</p>
+            <div class="p-2 rounded bg-slate-950/70 border border-slate-800/80 text-[11px] my-2">
+              <p class="text-red-400">[SPF] FAIL &rarr; IP 185.220.101.4 not authorized</p>
+              <p class="text-red-400">[DMARC] FAIL (p=reject) &rarr; Domain Alignment: NONE</p>
+              <p class="text-amber-400">[DKIM] Neutral / Missing signature</p>
+            </div>
+            <p><span class="text-brand-400">[OSINT]</span> AbuseIPDB: 87% Confidence of Abuse</p>
+            <p><span class="text-brand-400">[OSINT]</span> VirusTotal: 14/92 vendors flagged URL</p>
+            <p class="text-emerald-400 pt-2 border-t border-slate-800">[✓] Generado reporte: INCIDENT_REPORT.pdf</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: INCIDENTES REALES INVESTIGADOS -->
+  <section id="incidentes" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="mb-10">
+      <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">03 // Casos de Estudio</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Investigación de Incidentes de Phishing Reales</h2>
+      <p class="text-slate-400 text-sm mt-1">Análisis técnico de campañas activas que afectaron usuarios y organizaciones en México.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      
+      <!-- Incidente 1 -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 card-hover flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-mono mb-3">
+            <span class="text-brand-400 font-bold">INC-2026-0001</span>
+            <span class="px-2 py-0.5 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-[11px]">SEVERIDAD ALTA</span>
+          </div>
+          <h3 class="text-xl font-bold text-white tracking-tight">Campaña Phishing SAT &rarr; Cuentas IPN</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+            Suplantación dirigida al Servicio de Administración Tributaria (SAT) enviada a correos institucionales de la comunidad del IPN para robo de credenciales y datos fiscales.
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-300 font-mono">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Técnicas MITRE:</span>
+              <span class="text-slate-200">T1566.002, T1557</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Hallazgos:</span>
+              <span class="text-slate-200">Dominios clonados, evasión SPF</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Entregable:</span>
+              <span class="text-brand-400">Timeline + Lista de IoCs + Mitigación</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-[11px] text-slate-500 font-mono">Repositorio SOC-PORTAFOLIO</span>
+          <a href="https://github.com/MZRA9/SOC-PORTAFOLIO" target="_blank" class="text-xs font-medium text-brand-400 hover:text-brand-300 flex items-center gap-1">
+            <span>Ver reporte</span> &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Incidente 2 -->
+      <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 card-hover flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-mono mb-3">
+            <span class="text-brand-400 font-bold">INC-2026-0002</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px]">SEVERIDAD MEDIA</span>
+          </div>
+          <h3 class="text-xl font-bold text-white tracking-tight">Campaña de Phishing Suplantando a Coppel</h3>
+          <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+            Disección de infraestructura adversarial que suplantaba portales de crédito y compras. Rastreo de la cadena de redirecciones, evasión de filtros y proxies reversos.
+          </p>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-300 font-mono">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Técnicas MITRE:</span>
+              <span class="text-slate-200">T1566, T1056</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Hallazgos:</span>
+              <span class="text-slate-200">Harvesting de credenciales, rotación DNS</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Entregable:</span>
+              <span class="text-brand-400">Reporte forense + Reglas de bloqueo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-[11px] text-slate-500 font-mono">Repositorio SOC-PORTAFOLIO</span>
+          <a href="https://github.com/MZRA9/SOC-PORTAFOLIO" target="_blank" class="text-xs font-medium text-brand-400 hover:text-brand-300 flex items-center gap-1">
+            <span>Ver reporte</span> &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: STACK TÉCNICO -->
+  <section id="habilidades" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="mb-10">
+      <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">04 // Capacidades Operativas</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Habilidades y Tecnologías</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      
+      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
+        <h3 class="text-xs font-mono text-brand-400 font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span>📡</span> SIEM & Monitoreo
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 font-mono">
+          <li>&bull; Wazuh 4.14 (Manager / Indexer / UI)</li>
+          <li>&bull; Windows EventChannel (Security.evtx)</li>
+          <li>&bull; DQL (Dashboard Query Language)</li>
+          <li>&bull; FIM (Integridad de Archivos)</li>
+          <li>&bull; SCA (CIS Benchmarks)</li>
+          <li class="text-slate-500">&bull; Fundamentos de Splunk & Sentinel</li>
+        </ul>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
+        <h3 class="text-xs font-mono text-brand-400 font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span>🔍</span> Análisis & Forense
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 font-mono">
+          <li>&bull; Triage de Fuerza Bruta (ID 4625)</li>
+          <li>&bull; Análisis forense de correos .eml</li>
+          <li>&bull; Verificación SPF / DKIM / DMARC</li>
+          <li>&bull; Extracción y correlación de IoCs</li>
+          <li>&bull; OSINT (VirusTotal, AbuseIPDB)</li>
+          <li>&bull; Mapeo a MITRE ATT&CK</li>
+        </ul>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
+        <h3 class="text-xs font-mono text-brand-400 font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span>🛠️</span> Herramientas & Redes
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 font-mono">
+          <li>&bull; Wireshark & análisis de paquetes</li>
+          <li>&bull; Nmap (escaneo y servicios)</li>
+          <li>&bull; Burp Suite (tráfico web HTTP/S)</li>
+          <li>&bull; Protocolos TCP/IP, DNS, SMTP</li>
+          <li>&bull; Detección de WAFs</li>
+          <li>&bull; Gobuster / WPScan</li>
+        </ul>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/40 border border-slate-800">
+        <h3 class="text-xs font-mono text-brand-400 font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span>⚡</span> Automatización & Sistemas
+        </h3>
+        <ul class="text-xs text-slate-300 space-y-2 font-mono">
+          <li>&bull; Python (scripts defensivos, APIs)</li>
+          <li>&bull; Tkinter & ReportLab</li>
+          <li>&bull; PowerShell (gestión de lab y agentes)</li>
+          <li>&bull; Docker & Docker Compose</li>
+          <li>&bull; Linux / WSL2 & Windows 11</li>
+          <li>&bull; Redacción técnica de tickets/reportes</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: CERTIFICACIONES Y FORMACIÓN -->
+  <section id="certificaciones" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="mb-10">
+      <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">05 // Antecedentes</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Educación y Certificaciones</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="text-brand-400 font-bold">CERTIFICACIÓN OFICIAL</span>
+          <span class="text-slate-400">2025</span>
+        </div>
+        <h3 class="text-base font-bold text-white">Fortinet Certified Fundamentals (FCF)</h3>
+        <p class="text-xs text-slate-400 mt-1">Fortinet</p>
+        <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+          Fundamentos de seguridad de redes, panorama de amenazas modernas y arquitecturas defensivas alineadas con operaciones de SOC.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="text-amber-400 font-bold">EN PROGRESO</span>
+          <span class="text-slate-400">2026</span>
+        </div>
+        <h3 class="text-base font-bold text-white">BTL1 — Blue Team Level 1</h3>
+        <p class="text-xs text-slate-400 mt-1">Security Blue Team</p>
+        <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+          Especialización práctica en análisis de incidentes, investigación forense en endpoints, threat hunting y documentación técnica.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span class="text-brand-400 font-bold">EDUCACIÓN TÉCNICA</span>
+          <span class="text-slate-400">En curso</span>
+        </div>
+        <h3 class="text-base font-bold text-white">Técnico en Informática</h3>
+        <p class="text-xs text-slate-400 mt-1">CECyT 5 "Benito Juárez" — IPN</p>
+        <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+          Formación formal en lógica de programación, redes de datos, mantenimiento de infraestructura y arquitectura de sistemas.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: CONTACTO -->
+  <footer id="contacto" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/80">
+    <div class="p-8 md:p-12 rounded-2xl bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800 relative overflow-hidden">
+      
+      <div class="max-w-2xl">
+        <span class="text-brand-400 text-xs font-mono font-semibold tracking-wider uppercase">Contacto Directo</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">¿Buscando un analista para tu equipo SOC L1?</h2>
+        <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+          Tengo disponibilidad para integrarme a turnos de monitoreo, triage de alertas y respuesta a incidentes en modalidades presencial (CDMX) o remota.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button onclick="copyEmail(this)" class="px-5 py-3 rounded-lg bg-brand-500 hover:bg-brand-600 text-slate-950 font-semibold text-sm transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span id="copyText">cr1st14n1807@gmail.com</span>
+          </button>
+          
+          <a href="https://wa.me/525532610986" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-sm transition-all flex items-center gap-2">
+            <span>WhatsApp (+52 55 3261 0986)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <a href="https://github.com/MZRA9" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-sm transition-all flex items-center gap-2">
+            <span>GitHub (MZRA9)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-mono gap-3">
+        <div>© 2026 Cristian Alejandro Romero Azucena · CDMX, México</div>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-slate-300 transition-colors">Volver arriba &uarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail(button) {
+      const email = "cr1st14n1807@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const textSpan = document.getElementById("copyText");
+        const originalText = textSpan.innerText;
+        textSpan.innerText = "¡Copiado al portapapeles!";
+        setTimeout(() => {
+          textSpan.innerText = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
